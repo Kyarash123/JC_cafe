@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JC - جمال کافه</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    * {
+      font-family: 'Vazirmatn', sans-serif;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+    
+    body {
+      overflow-x: hidden;
+    }
+    
+    /* Smooth scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #000 0%, #333 100%);
+      border-radius: 10px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #333 0%, #000 100%);
+    }
+    
+    .product-card {
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+    
+    .product-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      padding: 2px;
+      background: linear-gradient(135deg, transparent 0%, rgba(0,0,0,0.1) 50%, transparent 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .product-card:hover::before {
+      opacity: 1;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .product-card:hover .product-image {
+      transform: scale(1.1) rotate(5deg);
+    }
+    
+    .product-image {
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #404040 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradient-shift 8s ease infinite;
+      background-size: 200% 200%;
+    }
+    
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    
+    .hero-pattern {
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(255,200,100,0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(100,150,255,0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(0,0,0,0.02) 0%, transparent 50%),
+        linear-gradient(135deg, #fafafa 0%, #ffffff 50%, #f5f5f5 100%);
+      position: relative;
+    }
+    
+    .hero-pattern::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        repeating-linear-gradient(90deg, transparent 0px, transparent 49px, rgba(0,0,0,0.01) 49px, rgba(0,0,0,0.01) 50px),
+        repeating-linear-gradient(0deg, transparent 0px, transparent 49px, rgba(0,0,0,0.01) 49px, rgba(0,0,0,0.01) 50px);
+      animation: grid-move 20s linear infinite;
+      opacity: 0.5;
+    }
+    
+    @keyframes grid-move {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
+    
+    .floating {
+      animation: float 8s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { 
+        transform: translateY(0px) rotate(0deg) scale(1);
+        filter: brightness(1);
+      }
+      25% { 
+        transform: translateY(-15px) rotate(-3deg) scale(1.05);
+        filter: brightness(1.1);
+      }
+      50% { 
+        transform: translateY(-25px) rotate(2deg) scale(1.1);
+        filter: brightness(1.2);
+      }
+      75% { 
+        transform: translateY(-15px) rotate(-2deg) scale(1.05);
+        filter: brightness(1.1);
+      }
+    }
+    
+    .pulse-ring {
+      animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    
+    @keyframes pulse-ring {
+      0% { 
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% { 
+        opacity: 0.3;
+        transform: scale(1.2);
+      }
+      100% { 
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    .stagger-1 { animation-delay: 0s; }
+    .stagger-2 { animation-delay: 0.15s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.45s; }
+    
+    .slide-up {
+      animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      opacity: 0;
+    }
+    
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    
+    .category-btn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .category-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.1) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .category-btn:hover::before {
+      opacity: 1;
+    }
+    
+    .category-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #000 0%, #333 100%);
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    .category-btn:hover::after,
+    .category-btn.active::after {
+      width: 100%;
+    }
+    
+    .category-btn:active {
+      transform: scale(0.95);
+    }
+    
+    .price-tag {
+      background: linear-gradient(135deg, #000 0%, #2a2a2a 50%, #000 100%);
+      background-size: 200% 200%;
+      animation: shimmer 3s ease infinite;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .coffee-bean {
+      position: absolute;
+      opacity: 0.08;
+      pointer-events: none;
+      filter: drop-shadow(0 0 10px rgba(0,0,0,0.1));
+    }
+
+    .modal-backdrop {
+      backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, 0.7);
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    #product-modal > div:last-child {
+      animation: modalSlideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    @keyframes modalSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    
+    .stat-card {
+      transition: all 0.3s ease;
+      animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    }
+    
+    .stat-card:nth-child(1) { animation-delay: 0.1s; }
+    .stat-card:nth-child(2) { animation-delay: 0.2s; }
+    .stat-card:nth-child(3) { animation-delay: 0.3s; }
+    .stat-card:nth-child(4) { animation-delay: 0.4s; }
+    
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.5) rotate(-5deg);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+    
+    .stat-card:hover {
+      transform: scale(1.05) rotate(2deg);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    
+    nav {
+      transition: all 0.3s ease;
+    }
+    
+    .logo-box {
+      transition: all 0.3s ease;
+    }
+    
+    .logo-box:hover {
+      transform: rotate(360deg) scale(1.1);
+    }
+    
+    a, button {
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    a:active, button:active {
+      transform: scale(0.95);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-white text-gray-900 overflow-auto">
+  <div id="app" class="w-full h-full"><!-- Navigation -->
+   <nav class="fixed top-0 right-0 left-0 bg-white/95 backdrop-blur-md z-50 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16 sm:h-20"><!-- Logo -->
+      <div class="flex items-center gap-3">
+       <div class="logo-box w-10 h-10 sm:w-12 sm:h-12 bg-black rounded-xl flex items-center justify-center"><span class="text-white font-bold text-lg sm:text-xl">JC</span>
+       </div>
+       <div class="hidden sm:block">
+        <h1 id="nav-company-name" class="font-bold text-lg text-gray-900">جمال کافه</h1>
+        <p id="nav-tagline" class="text-xs text-gray-500">تأمین‌کننده تجهیزات قهوه</p>
+       </div>
+      </div><!-- Contact Button --> <a href="tel:+989123456789" class="flex items-center gap-2 bg-black text-white px-4 py-2 sm:px-6 sm:py-2.5 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors">
+       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+       </svg><span class="hidden sm:inline">تماس با ما</span> </a>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section class="hero-pattern pt-24 sm:pt-32 pb-16 sm:pb-24 relative overflow-hidden"><!-- Decorative Elements -->
+    <div class="coffee-bean floating stagger-1" style="top: 20%; right: 10%; font-size: 80px;">
+     ☕
+    </div>
+    <div class="coffee-bean floating stagger-2" style="top: 60%; left: 5%; font-size: 60px;">
+     ☕
+    </div>
+    <div class="coffee-bean floating stagger-3" style="bottom: 20%; right: 20%; font-size: 50px;">
+     ☕
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+     <div class="text-center max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-full mb-6 slide-up stagger-1"><span class="w-2 h-2 bg-green-500 rounded-full pulse-ring"></span> <span class="text-sm text-gray-600">ارسال به سراسر ایران</span>
+      </div>
+      <h2 id="hero-title" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold gradient-text mb-6 slide-up stagger-2">جمال کافه</h2>
+      <p class="text-lg sm:text-xl text-gray-600 mb-8 slide-up stagger-3">تأمین‌کننده برتر تجهیزات، لوازم یدکی و محصولات تخصصی قهوه برای کافه‌ها و علاقه‌مندان</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center slide-up stagger-4"><a href="#products" class="bg-black text-white px-8 py-4 rounded-full font-medium hover:bg-gray-800 transition-all hover:scale-105 flex items-center justify-center gap-2"> مشاهده محصولات 
+        <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg></a> <a href="https://wa.me/989123456789" target="_blank" rel="noopener noreferrer" class="bg-gray-100 text-gray-900 px-8 py-4 rounded-full font-medium hover:bg-gray-200 transition-all flex items-center justify-center gap-2">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg> واتساپ </a>
+      </div>
+     </div><!-- Stats -->
+     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-8 mt-16 sm:mt-20">
+      <div class="stat-card text-center p-4 bg-white rounded-2xl shadow-sm border border-gray-100">
+       <div class="text-3xl sm:text-4xl font-bold text-gray-900 mb-1">
+        +۵۰۰
+       </div>
+       <div class="text-sm text-gray-500">
+        مشتری فعال
+       </div>
+      </div>
+      <div class="stat-card text-center p-4 bg-white rounded-2xl shadow-sm border border-gray-100">
+       <div class="text-3xl sm:text-4xl font-bold text-gray-900 mb-1">
+        +۱۰۰۰
+       </div>
+       <div class="text-sm text-gray-500">
+        محصول متنوع
+       </div>
+      </div>
+      <div class="stat-card text-center p-4 bg-white rounded-2xl shadow-sm border border-gray-100">
+       <div class="text-3xl sm:text-4xl font-bold text-gray-900 mb-1">
+        ۱۰
+       </div>
+       <div class="text-sm text-gray-500">
+        سال تجربه
+       </div>
+      </div>
+      <div class="stat-card text-center p-4 bg-white rounded-2xl shadow-sm border border-gray-100">
+       <div class="text-3xl sm:text-4xl font-bold text-gray-900 mb-1">
+        ۲۴
+       </div>
+       <div class="text-sm text-gray-500">
+        پشتیبانی
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Products Section -->
+   <section id="products" class="py-16 sm:py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><!-- Section Header -->
+     <div class="text-center mb-12">
+      <h3 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">محصولات ما</h3>
+      <p class="text-gray-600 max-w-2xl mx-auto">برترین تجهیزات و لوازم قهوه با کیفیت تضمینی و قیمت مناسب</p>
+     </div><!-- Category Filter -->
+     <div class="flex flex-wrap justify-center gap-2 sm:gap-4 mb-12" id="category-filters"><button class="category-btn active px-4 sm:px-6 py-2 text-sm sm:text-base font-medium text-gray-900 transition-colors" data-category="all"> همه محصولات </button> <button class="category-btn px-4 sm:px-6 py-2 text-sm sm:text-base font-medium text-gray-500 hover:text-gray-900 transition-colors" data-category="machines"> دستگاه‌ها </button> <button class="category-btn px-4 sm:px-6 py-2 text-sm sm:text-base font-medium text-gray-500 hover:text-gray-900 transition-colors" data-category="accessories"> لوازم جانبی </button> <button class="category-btn px-4 sm:px-6 py-2 text-sm sm:text-base font-medium text-gray-500 hover:text-gray-900 transition-colors" data-category="parts"> لوازم یدکی </button>
+     </div><!-- Products Grid -->
+     <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"><!-- Products will be rendered here -->
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-black text-white py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8"><!-- Brand -->
+      <div>
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center"><span class="text-black font-bold text-xl">JC</span>
+        </div>
+        <div>
+         <h4 class="font-bold text-lg">جمال کافه</h4>
+         <p class="text-sm text-gray-400">تأمین‌کننده تجهیزات قهوه</p>
+        </div>
+       </div>
+       <p class="text-gray-400 text-sm">با بیش از ۱۰ سال تجربه در تأمین تجهیزات و لوازم قهوه، همراه شما ه����تیم.</p>
+      </div><!-- Contact Info -->
+      <div>
+       <h5 class="font-bold mb-4">تماس با ما</h5>
+       <ul class="space-y-3 text-gray-400 text-sm">
+        <li class="flex items-center gap-2">
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+         </svg> ۰۹۱۲-۳۴۵-۶۷۸۹</li>
+        <li class="flex items-center gap-2">
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+         </svg> info@jamalcafe.ir</li>
+        <li class="flex items-center gap-2">
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+         </svg> تهران، خیابان ولیعصر</li>
+       </ul>
+      </div><!-- Quick Links -->
+      <div>
+       <h5 class="font-bold mb-4">دسترسی سریع</h5>
+       <ul class="space-y-2 text-gray-400 text-sm">
+        <li><a href="#products" class="hover:text-white transition-colors">محصولات</a></li>
+        <li><a href="#" class="hover:text-white transition-colors">درباره ما</a></li>
+        <li><a href="#" class="hover:text-white transition-colors">شرایط همکاری</a></li>
+        <li><a href="#" class="hover:text-white transition-colors">سوالات متداول</a></li>
+       </ul>
+      </div>
+     </div>
+     <div class="border-t border-gray-800 pt-8 text-center">
+      <p id="footer-text" class="text-gray-500 text-sm">© ۱۴۰۳ جمال کافه - تمامی حقوق محفوظ است</p>
+     </div>
+    </div>
+   </footer><!-- Product Modal -->
+   <div id="product-modal" class="fixed inset-0 z-50 hidden">
+    <div class="modal-backdrop absolute inset-0" onclick="closeModal()"></div>
+    <div class="absolute inset-4 sm:inset-8 md:inset-16 lg:inset-24 bg-white rounded-3xl overflow-hidden flex flex-col md:flex-row"><button onclick="closeModal()" class="absolute top-4 left-4 z-10 w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+     <div id="modal-image" class="w-full md:w-1/2 h-48 sm:h-64 md:h-auto bg-gray-100 flex items-center justify-center"><!-- Image placeholder -->
+     </div>
+     <div class="w-full md:w-1/2 p-6 sm:p-8 overflow-y-auto">
+      <div id="modal-category" class="inline-block px-3 py-1 bg-gray-100 rounded-full text-xs text-gray-600 mb-4"></div>
+      <h3 id="modal-title" class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4"></h3>
+      <p id="modal-description" class="text-gray-600 mb-6 leading-relaxed"></p>
+      <div class="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-2xl"><span class="text-gray-500">قیمت:</span> <span id="modal-price" class="text-2xl font-bold text-gray-900"></span>
+      </div>
+      <div class="space-y-3"><a href="https://wa.me/989123456789" target="_blank" rel="noopener noreferrer" class="w-full bg-black text-white py-4 rounded-xl font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg> سفارش از واتساپ </a> <a href="tel:+989123456789" class="w-full bg-gray-100 text-gray-900 py-4 rounded-xl font-medium hover:bg-gray-200 transition-colors flex items-center justify-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+        </svg> تماس تلفنی </a>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Product Data
+    const products = [
+      {
+        id: 1,
+        title: "اسپرسوساز صنعتی دو گروپ",
+        description: "دستگاه اسپرسوساز حرفه‌ای دو گروپ مناسب برای کافه‌های پرمشتری. دارای سیستم گرمایش سریع، مخزن ۸ لیتری و فشار ۱۵ بار. ضمانت ۲ ساله و خدمات پس از فروش.",
+        price: "۴۵,۰۰۰,۰۰۰ تومان",
+        category: "machines",
+        categoryLabel: "دستگاه‌ها",
+        icon: "☕"
+      },
+      {
+        id: 2,
+        title: "آسیاب قهوه مازر مینی",
+        description: "آسیاب قهوه با تیغه‌های فولادی ۶۴ میلی‌متری، موتور قدرتمند و بی‌صدا، مناسب برای مصارف خانگی و تجاری کوچک. دارای تنظیم دقیق درجه آسیاب.",
+        price: "۲,۵۰۰,۰۰۰ تومان",
+        category: "machines",
+        categoryLabel: "دستگاه‌ها",
+        icon: "⚙️"
+      },
+      {
+        id: 3,
+        title: "تمپر استیل ۵۸ میلی‌متری",
+        description: "تمپر حرفه‌ای از جنس استیل ضدزنگ با دسته چوبی ارگونومیک. وزن مناسب برای فشردن یکنواخت قهوه و ایجاد کرما عالی.",
+        price: "۸۵۰,۰۰۰ تومان",
+        category: "accessories",
+        categoryLabel: "لوازم جانبی",
+        icon: "🔧"
+      },
+      {
+        id: 4,
+        title: "پیچر شیر استیل ۶۰۰ml",
+        description: "پیچر شیر از جنس استیل ۱۸/۱۰ با لبه مخصوص لاته آرت. طراحی دقیق برای کنترل بهتر جریان شیر و ایجاد طرح‌های زیبا.",
+        price: "۴۲۰,۰۰۰ تومان",
+        category: "accessories",
+        categoryLabel: "لوازم جانبی",
+        icon: "🥛"
+      },
+      {
+        id: 5,
+        title: "بسکت پرتافیلتر سیلیکونی",
+        description: "بسکت یدکی سیلیکونی مقاوم در برابر حرارت، مناسب برای اکثر دستگاه‌های اسپرسوساز صنعتی. بسته ۵ عددی با ضمانت کیفیت.",
+        price: "۱۸۰,۰۰۰ تومان",
+        category: "parts",
+        categoryLabel: "لوازم یدکی",
+        icon: "⭕"
+      },
+      {
+        id: 6,
+        title: "شاور اسکرین IMS",
+        description: "صفحه توزیع آب IMS ایتالیا با طراحی نانوکوتینگ برای پخش یکنواخت آب. افزایش کیفیت استخراج و طعم قهوه.",
+        price: "۳۵۰,۰۰۰ تومان",
+        category: "parts",
+        categoryLabel: "لوازم یدکی",
+        icon: "💧"
+      },
+      {
+        id: 7,
+        title: "ترازوی دیجیتال باریستا",
+        description: "ترازوی دقیق با دقت ۰.۱ گرم و تایمر داخلی. ضد آب با نمایشگر LED و قابلیت شارژ USB. همراه ایده‌آل برای وزن‌کشی دقیق.",
+        price: "۱,۲۰۰,۰۰۰ تومان",
+        category: "accessories",
+        categoryLabel: "لوازم جانبی",
+        icon: "⚖️"
+      },
+      {
+        id: 8,
+        title: "سوپاپ تخلیه فشار",
+        description: "سوپاپ اطمینان تخلیه فشار برای دستگاه‌های اسپرسوساز. ساخت ایتالیا با استاندارد CE. نصب آسان و عمر طولانی.",
+        price: "۶۵۰,۰۰۰ تومان",
+        category: "parts",
+        categoryLabel: "لوازم یدکی",
+        icon: "🔩"
+      },
+      {
+        id: 9,
+        title: "کتل برقی گوزنک ۸۰۰ml",
+        description: "کتل مخصوص دم‌آوری قهوه با لوله گوزنکی برای کنترل دقیق ریزش آب. دماسنج دیجیتال و تنظیم دما. طراحی مدرن و شیک.",
+        price: "۲,۸۰۰,۰۰۰ تومان",
+        category: "accessories",
+        categoryLabel: "لوازم جانبی",
+        icon: "🫖"
+      },
+      {
+        id: 10,
+        title: "پمپ آب روتاری ویبراسیون",
+        description: "پمپ آب یدکی با فشار ۱۵ بار، مناسب برای دستگاه‌های خانگی و نیمه‌صنعتی. نصب آسان همراه با راهنمای فارسی.",
+        price: "۱,۴۵۰,۰۰۰ تومان",
+        category: "parts",
+        categoryLabel: "لوازم یدکی",
+        icon: "💪"
+      }
+    ];
+
+    // Default Config
+    const defaultConfig = {
+      company_name: "جمال کافه",
+      tagline: "تأمین‌کننده تجهیزات و لوازم قهوه",
+      hero_title: "جمال کافه",
+      footer_text: "© ۱۴۰۳ جمال کافه - تمامی حقوق محفوظ است",
+      background_color: "#ffffff",
+      surface_color: "#f9fafb",
+      text_color: "#111827",
+      primary_action_color: "#000000",
+      secondary_action_color: "#374151"
+    };
+
+    let config = { ...defaultConfig };
+    let activeCategory = 'all';
+
+    // Render Products
+    function renderProducts(category = 'all') {
+      const grid = document.getElementById('products-grid');
+      const filteredProducts = category === 'all' 
+        ? products 
+        : products.filter(p => p.category === category);
+      
+      grid.innerHTML = filteredProducts.map((product, index) => `
+        <div class="product-card bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 cursor-pointer" 
+             onclick="openModal(${product.id})"
+             style="animation-delay: ${index * 0.1}s">
+          <div class="aspect-square bg-gradient-to-br from-gray-50 to-gray-100 relative overflow-hidden">
+            <div class="product-image absolute inset-0 flex items-center justify-center text-7xl">
+              ${product.icon}
+            </div>
+            <div class="absolute top-4 right-4 px-3 py-1 bg-white/90 backdrop-blur-sm rounded-full text-xs font-medium text-gray-600">
+              ${product.categoryLabel}
+            </div>
+          </div>
+          <div class="p-5">
+            <h4 class="font-bold text-gray-900 mb-2 line-clamp-1">${product.title}</h4>
+            <p class="text-sm text-gray-500 mb-4 line-clamp-2">${product.description}</p>
+            <div class="flex items-center justify-between">
+              <span class="price-tag text-white px-4 py-2 rounded-full text-sm font-medium">${product.price}</span>
+              <button class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Category Filter
+    document.getElementById('category-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.category-btn');
+      if (!btn) return;
+      
+      document.querySelectorAll('.category-btn').forEach(b => {
+        b.classList.remove('active', 'text-gray-900');
+        b.classList.add('text-gray-500');
+      });
+      btn.classList.add('active', 'text-gray-900');
+      btn.classList.remove('text-gray-500');
+      
+      activeCategory = btn.dataset.category;
+      renderProducts(activeCategory);
+    });
+
+    // Modal Functions
+    function openModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      
+      document.getElementById('modal-image').innerHTML = `
+        <div class="text-9xl">${product.icon}</div>
+      `;
+      document.getElementById('modal-category').textContent = product.categoryLabel;
+      document.getElementById('modal-title').textContent = product.title;
+      document.getElementById('modal-description').textContent = product.description;
+      document.getElementById('modal-price').textContent = product.price;
+      
+      document.getElementById('product-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // onConfigChange function
+    async function onConfigChange(cfg) {
+      config = { ...defaultConfig, ...cfg };
+      
+      // Update text content
+      document.getElementById('nav-company-name').textContent = config.company_name || defaultConfig.company_name;
+      document.getElementById('nav-tagline').textContent = config.tagline || defaultConfig.tagline;
+      document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+      
+      // Update colors
+      document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
+      
+      // Update surface colors
+      document.querySelectorAll('.bg-gray-50').forEach(el => {
+        el.style.backgroundColor = config.surface_color || defaultConfig.surface_color;
+      });
+      
+      // Update text colors
+      document.querySelectorAll('.text-gray-900').forEach(el => {
+        el.style.color = config.text_color || defaultConfig.text_color;
+      });
+      
+      // Update primary action colors
+      document.querySelectorAll('.bg-black').forEach(el => {
+        el.style.backgroundColor = config.primary_action_color || defaultConfig.primary_action_color;
+      });
+      
+      document.querySelectorAll('.price-tag').forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${config.primary_action_color || defaultConfig.primary_action_color} 0%, ${config.secondary_action_color || defaultConfig.secondary_action_color} 100%)`;
+      });
+    }
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (cfg) => ({
+          recolorables: [
+            {
+              get: () => cfg.background_color || defaultConfig.background_color,
+              set: (value) => {
+                cfg.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => cfg.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                cfg.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => cfg.text_color || defaultConfig.text_color,
+              set: (value) => {
+                cfg.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => cfg.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                cfg.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => cfg.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                cfg.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ["company_name", cfg.company_name || defaultConfig.company_name],
+          ["tagline", cfg.tagline || defaultConfig.tagline],
+          ["hero_title", cfg.hero_title || defaultConfig.hero_title],
+          ["footer_text", cfg.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    }
+
+    // Initial render
+    renderProducts();
+    onConfigChange(config);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c694b918605ebfc',t:'MTc2OTg2MzQxMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
